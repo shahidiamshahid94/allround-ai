@@ -393,7 +393,7 @@
     <div class="top-actions">
       <button class="status" id="statusBtn" type="button" title="Settings">
         <span class="dot" id="statusDot" aria-hidden="true"></span>
-        <span id="statusText">Key add pannu</span>
+        <span id="statusText">Add API key</span>
       </button>
       <button class="icon-btn" id="clearBtn" type="button" title="New chat" aria-label="New chat">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg>
@@ -418,7 +418,7 @@
       <span>Mode</span>
       <select id="modeSel" aria-label="Task mode"></select>
     </label>
-    <span class="spacer" id="toolbarHint">Auto — nee type panra language la reply</span>
+    <span class="spacer" id="toolbarHint">Auto — replies in the language you type</span>
   </div>
 </div>
 
@@ -428,18 +428,18 @@
       <div class="hero-logo" aria-hidden="true">A</div>
       <span class="pill">All languages · All tasks · Free</span>
       <div class="greet-row" aria-hidden="true">
-        <span class="greet" id="greet">Vanakkam</span> 👋
+        <span class="greet" id="greet">Hello</span> 👋
       </div>
       <h1>Any language.<br><span class="grad">Any question.</span></h1>
       <p class="lead">
-        English, Tanglish, Tamil, Hindi — nee type panra language la reply pannum.
-        Explain, translate, write, code, summarize — ellame oru chat la.
+        English, Tanglish, Tamil, Hindi and more — it replies in the language you type.
+        Explain, translate, write, code, summarize — all in one chat.
       </p>
       <div class="suggestions" id="suggestions"></div>
       <div class="empty-actions">
-        <button class="btn primary" id="setupBtn" type="button">Free API key add pannu</button>
+        <button class="btn primary" id="setupBtn" type="button">Add a free API key</button>
       </div>
-      <p class="tiny">Key un browser la mattum irukum. No sign-up, no tracking.</p>
+      <p class="tiny">Your key stays in this browser. No sign-up, no tracking.</p>
     </section>
 
     <div class="messages" id="messages" aria-live="polite" aria-relevant="additions text"></div>
@@ -458,7 +458,7 @@
     </div>
     <div class="hint-row">
       <span class="hide-sm"><kbd>Enter</kbd> send · <kbd>Shift</kbd> + <kbd>Enter</kbd> new line</span>
-      <span>Key browser la mattum save aagum</span>
+      <span>Your key is saved only in this browser</span>
     </div>
   </div>
 </form>
@@ -470,8 +470,8 @@
       <button type="button" class="icon-btn" id="closeSettings" aria-label="Close settings">✕</button>
     </div>
     <p class="sheet-sub">
-      Chat panna oru <b>free API key</b> venum. Key un browser la mattum store aagum —
-      enga server kitta um pogaadhu.
+      Chatting needs a <b>free API key</b>. It is stored only in your browser and
+      never sent to us.
     </p>
 
     <div class="field">
@@ -514,8 +514,8 @@
       <button type="submit" class="btn primary" id="saveBtn">Save</button>
     </div>
     <p class="tiny">
-      Privacy: key <code>localStorage</code> la irukum. Chat requests direct ah chosen
-      provider ku pogum. Key remove panna settings la irundhu delete pannunga.
+      Privacy: the key lives in <code>localStorage</code>. Chat requests go straight to
+      the provider you pick. Use <b>Remove key</b> to delete it.
     </p>
   </form>
 </dialog>
@@ -630,7 +630,7 @@ const SUGGESTIONS = {
   general: [
     'Explain quantum computing simply',
     'Give me 3 business ideas for Tamil Nadu',
-    'Enna panra bro?',
+    'What can you do?',
     'Write a short poem about rain'
   ],
   explain: [
@@ -666,7 +666,7 @@ const SUGGESTIONS = {
 };
 
 const GREETINGS = [
-  'Vanakkam', 'Hello', 'Namaste', 'Hola', 'Bonjour', 'Salaam',
+  'Hello', 'Vanakkam', 'Namaste', 'Hola', 'Bonjour', 'Salaam',
   'Konnichiwa', 'Hallo', 'Ciao', 'Olá', 'Namaskaram', '你好'
 ];
 
@@ -900,7 +900,7 @@ function renderAll() {
 
 function renderEmpty() {
   emptyEl.hidden = state.messages.length > 0;
-  setupBtn.textContent = hasKey() ? 'Settings open pannu' : 'Free API key add pannu';
+  setupBtn.textContent = hasKey() ? 'Open settings' : 'Add a free API key';
 }
 
 function showTyping() {
@@ -923,7 +923,7 @@ function setBusy(busy) {
 function updateStatus() {
   const ok = hasKey();
   statusDot.classList.toggle('on', ok);
-  statusText.textContent = ok ? 'Ready' : 'Key add pannu';
+  statusText.textContent = ok ? 'Ready' : 'Add API key';
   statusBtn.title = ok
     ? 'Ready — ' + PROVIDERS[state.provider].name
     : 'Add a free API key';
@@ -1107,15 +1107,15 @@ async function callAPI(history) {
 function friendlyError(err) {
   const code = err && err.code;
   const detail = err && err.detail ? ' (' + err.detail + ')' : '';
-  if (code === 'nokey') return 'API key illa bro. Settings la free key add pannu.';
-  if (code === 'auth') return 'Key work aagala bro' + detail + '. Settings la key correct ah paste pannu.';
-  if (code === 'rate') return 'Free limit reach aayiduchu bro. Konjam neram wait panni try pannu.';
-  if (code === 'model') return 'Model id work aagala' + detail + '. Settings la model name check pannu.';
-  if (code === 'blocked') return 'AI idha reply panna mudiyala (safety block' + detail + '). Vera maadhiri kelvi kelunga.';
-  if (code === 'timeout') return 'Reply varala — timeout aayiduchu. Try again pannu.';
-  if (code === 'network') return 'Network issue bro. Internet check panni try pannu.';
-  if (code === 'empty') return 'AI empty reply kuduthuchu. Try again pannu.';
-  return 'Something went wrong' + detail + '. Try again pannu.';
+  if (code === 'nokey') return 'No API key yet. Add your free key in Settings.';
+  if (code === 'auth') return 'That key did not work' + detail + '. Paste it again in Settings.';
+  if (code === 'rate') return 'You hit the free limit. Wait a moment, then try again.';
+  if (code === 'model') return 'That model id did not work' + detail + '. Check the model name in Settings.';
+  if (code === 'blocked') return 'The AI could not answer that (safety block' + detail + '). Try asking another way.';
+  if (code === 'timeout') return 'No reply — the request timed out. Try again.';
+  if (code === 'network') return 'Network problem. Check your internet connection and try again.';
+  if (code === 'empty') return 'The AI returned an empty reply. Try again.';
+  return 'Something went wrong' + detail + '. Try again.';
 }
 
 /* ------------------------------------------------------------------ */
@@ -1155,7 +1155,7 @@ function send(raw) {
   if (!text || state.busy) return;
 
   if (!hasKey()) {
-    toast('Modhalla free API key add pannu bro');
+    toast('Add a free API key first');
     openSettings();
     return;
   }
@@ -1242,7 +1242,7 @@ function buildModeSelect() {
 
 function updateToolbarHint() {
   if (state.lang === 'auto') {
-    toolbarHint.textContent = 'Auto — nee type panra language la reply';
+    toolbarHint.textContent = 'Auto — replies in the language you type';
   } else {
     toolbarHint.textContent = 'Reply in ' + LANGUAGES[state.lang].label.replace(/^.*· /, '');
   }
@@ -1268,10 +1268,10 @@ statusBtn.addEventListener('click', openSettings);
 
 clearBtn.addEventListener('click', () => {
   if (!state.messages.length) {
-    toast('Chat already empty bro');
+    toast('Chat is already empty');
     return;
   }
-  if (!confirm('Chat clear pannalama? Idha thirumba mudiyadhu.')) return;
+  if (!confirm('Clear this chat? This cannot be undone.')) return;
   state.messages = [];
   localStorage.removeItem(STORE.chat);
   renderAll();
@@ -1298,7 +1298,7 @@ function fillProviderFields(provider) {
   keyHelp.innerHTML = 'Free key: <a href="' + esc(conf.keyUrl) +
     '" target="_blank" rel="noopener">' + esc(host) + '</a>';
   modelHelp.textContent = 'Default: ' + conf.defaultModel +
-    '. Vera model venum na id la type pannalam.';
+    '. Type a different model id here if you want one.';
   formError.hidden = true;
 }
 
@@ -1346,7 +1346,7 @@ settingsForm.addEventListener('submit', (e) => {
   const length = lengthSel.value;
 
   if (!key) {
-    formError.textContent = 'API key paste pannu bro. Free key link mela iruku.';
+    formError.textContent = 'Paste your API key first. The free key link is above.';
     formError.hidden = false;
     keyInput.focus();
     return;
@@ -1358,7 +1358,7 @@ settingsForm.addEventListener('submit', (e) => {
     localStorage.setItem(STORE.model(provider), model);
     localStorage.setItem(STORE.length, length);
   } catch (err) {
-    formError.textContent = 'Save panna mudiyala — browser storage blocked ah irukalam.';
+    formError.textContent = 'Could not save — browser storage may be blocked.';
     formError.hidden = false;
     return;
   }
@@ -1369,7 +1369,7 @@ settingsForm.addEventListener('submit', (e) => {
   settings.close();
   updateStatus();
   renderEmpty();
-  toast('Saved! Ippo chat pannalam 🎉');
+  toast('Saved — you can chat now 🎉');
   if (isFinePointer()) input.focus();
 });
 
@@ -1381,7 +1381,7 @@ removeKeyBtn.addEventListener('click', () => {
   formError.hidden = true;
   if (state.provider === provider) updateStatus();
   renderEmpty();
-  toast('Key remove pannitten');
+  toast('Key removed');
 });
 
 /* ------------------------------------------------------------------ */

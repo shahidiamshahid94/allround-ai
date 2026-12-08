@@ -38,7 +38,7 @@ No sign-up. No backend. Bring your own free API key — it stays in your browser
 1. Get a free API key:
    - **Groq** — <https://console.groq.com/keys> (fast, generous free tier)
    - **Gemini** — <https://aistudio.google.com/apikey>
-2. Open the app and click **Free API key add pannu** (or the gear icon).
+2. Open the app and click **Add a free API key** (or the gear icon).
 3. Pick the provider, paste the key, choose your reply length, hit **Save**.
 4. Pick a language and a mode, type your question, press `Enter`.
 
